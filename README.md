@@ -1,6 +1,7 @@
 # 中文提示词（dsh-prompt-zh-cn）
 
 DeepSeek Harness 中文提示词插件：在运行时把 DSH 内置的**系统提示词 sections**、**运行时上下文**、**自动注入消息**与**工具定义**替换为中文，不修改任何 DSH 源码，卸载即恢复英文。
+**很多时候在AGENTS.md内写用中文思考也没用，本项目能大幅增加模型思考过程为中文的概率**
 > 本项目**借鉴并重构**了 [zjl1989-li/dsh-harness-zh-cn](https://github.com/zjl1989-li/dsh-harness-zh-cn)（MIT）；
 > 差异与本项目重写的部分见文末「来源与致谢」。
 
