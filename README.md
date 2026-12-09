@@ -78,7 +78,7 @@ dsh-prompt-zh-cn
 
 本插件不包含原项目的运行时代码或词典副本。如果后续复制其代码或词典，需要同时附上原项目的 MIT 版权与许可声明。
 
-DeepSeek Harness 及其官方中文文档同样以 MIT 许可证发布；本插件的英文原文与工具 schema 取自本机安装的 DSH `0.2.2-rc.3`。
+DeepSeek Harness 及其官方中文文档同样以 MIT 许可证发布；本插件的英文原文与工具 schema 取自本机安装的 DSH `0.2.2-rc.5`。
 
 ## 许可证
 
