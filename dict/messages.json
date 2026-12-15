@@ -20,7 +20,10 @@
       "Create or edit Office files; inspect Office files and PDFs. Load before rendering, conversion, or recalculation to enable office_render, office_convert, and office_recalculate next step.": "创建或编辑 Office 文件；检查 Office 文件和 PDF。在渲染、转换或重算之前加载，以便下一步启用 office_render、office_convert 和 office_recalculate。",
       "Create, read, edit, and validate Word documents (.docx).": "创建、读取、编辑和验证 Word 文档（.docx）。",
       "Create, read, edit, and validate PowerPoint presentations (.pptx).": "创建、读取、编辑和验证 PowerPoint 演示文稿（.pptx）。",
-      "Read, create, edit, and validate Excel workbooks, data, and formulas (.xlsx).": "读取、创建、编辑和验证 Excel 工作簿、数据和公式（.xlsx）。"
+      "Read, create, edit, and validate Excel workbooks, data, and formulas (.xlsx).": "读取、创建、编辑和验证 Excel 工作簿、数据和公式（.xlsx）。",
+      "Use when installed DSH plugins stopped loading after a DSH upgrade, or when asked to find, fix, re-enable, upgrade, or check compatibility of profile plugins against the running DSH version.": "当已安装的 DSH 插件在 DSH 升级后停止加载，或当被要求查找、修复、重新启用、升级或检查 profile 插件与运行中 DSH 版本的兼容性时使用。",
+      "Discover, save, and analyze local DSH Inspector CPU captures. Use for recent Host stalls, Inspector traces, .cpuprofile files, flame charts, or trace-backed performance investigations; not for Session-log replay.": "发现、保存并分析本地 DSH Inspector CPU 捕获。用于最近的主机停滞、Inspector 跟踪、.cpuprofile 文件、火焰图或基于跟踪的性能调查；不用于会话日志回放。",
+      "Create, read, edit, and validate Word, PowerPoint, and Excel files; render Office files and PDFs; convert or recalculate. Load first to enable document_render, document_convert, document_recalculate.": "创建、读取、编辑和验证 Word、PowerPoint 和 Excel 文件；渲染 Office 文件和 PDF；转换或重新计算。先加载以启用 document_render、document_convert、document_recalculate。"
     }
   },
   "timeContext": {

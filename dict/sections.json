@@ -382,5 +382,77 @@
     "match": "regex",
     "en": "^## MCP resource servers\\n\\nUse list_mcp_resources, list_mcp_resource_templates, or read_mcp_resource with one of these names as the server argument: (.+?)\\.$",
     "zh": "## MCP 资源服务器\n\n使用 list_mcp_resources、list_mcp_resource_templates 或 read_mcp_resource，并将下列名称之一作为 server 参数：$1。"
+  },
+  {
+    "id": "deliverable-file-references-0.3",
+    "kind": "section",
+    "name": "ui:deliverable-file-references",
+    "match": "exact",
+    "en": "Prefer showing the primary results within your final response alongside a brief explanation. Use ![Description](</absolute/path/to/image.png>) when an image supports an explanation or comparison. Use [Description](</absolute/path/to/image.png>) when referring to an image or listing files. Enclose Markdown file destinations in angle brackets, especially paths containing spaces. Do not call present just to list edited source files, or run commands to check whether a diff view will appear. Use present to publish complete deliverables, including images, Office documents, spreadsheets, and slide decks, when separate access helps the user. Hosts that support file cards can show the presented file with preview and open actions. Avoid repeating results already shown inline unless the separate card adds useful access. Outside commands, configuration expressions, and code blocks, link every mention of an existing file, including repeats and tables, to its absolute path; append #L24 or #L24-L30 to the target for known lines. Use the filename or a clear alias as the label, adding only enough parent directories to distinguish files; keep full paths out of labels. Default to the name alone; when precise locations matter, append :24 or :24–30, with no # or L in the line suffix.",
+    "zh": "优先在最终回复中展示主要结果，并附上简短说明。当图片有助于说明或比较时，使用 ![描述](</absolute/path/to/image.png>)；提及图片或列出文件时，使用 [描述](</absolute/path/to/image.png>)。将 Markdown 文件目标放在尖括号中，尤其是包含空格的路径。不要仅仅为了列出已编辑的源文件而调用 present，也不要运行命令去检查是否会显示 diff 视图。当单独提供访问方式对用户有帮助时，使用 present 发布完整交付物，包括图片、Office 文档、电子表格和幻灯片。支持文件卡片的宿主可以显示所交付文件的预览和打开操作。除非单独卡片能提供有用的访问方式，否则避免重复已经内联展示的结果。除命令、配置表达式和代码块之外，每个提及的现有文件（包括重复提及和表格中的提及）都应链接到其绝对路径；已知行号时，在目标后追加 #L24 或 #L24-L30。使用文件名或清晰的别名作为标签，只添加足够的父目录以区分文件；标签中不要放完整路径。默认只用名称；需要精确位置时，追加 :24 或 :24–30，行号后缀不要带 # 或 L。"
+  },
+  {
+    "id": "tool-pty-panel-0.3",
+    "kind": "section",
+    "name": "tool:pty-panel",
+    "match": "exact",
+    "en": "Terminals you open with terminal_open appear in the user's side panel. The user can watch them and type into them; once the user types into one, you can only read it until the user hands it back; terminal_list shows control=user for such a terminal and control=agent once it is yours again. After a hand-back, read the terminal before you send, because the user may have left a program running or text on the input line. terminal_close on a terminal the user controls only removes it from your terminal list: its shell and processes keep running for the user, and it can no longer be handed back. Use visible terminals for long-running processes the user should see, such as dev servers and watchers; keep using bash for short commands whose output you need now. Commands in these terminals run in the session sandbox and cannot request more access; when one is denied permission, run it with bash instead. Never type passwords or one-time codes; ask the user to enter them in the terminal.",
+    "zh": "你通过 terminal_open 打开的终端会显示在用户的侧面板中。用户可以观看并向其中输入；一旦用户在某个终端中输入，你就只能读取它，直到用户把它交还给你；对于这样的终端，terminal_list 会显示 control=user，而当它重新归你控制时会显示 control=agent。用户交还后，请先读取终端再发送内容，因为用户可能留下了正在运行的程序或输入行上的文本。对用户控制的终端执行 terminal_close 只会把它从你的终端列表中移除：它的 shell 和进程会继续为用户运行，并且不能再被交还给你。对于用户应当看到的长运行进程（例如开发服务器和监视器），请使用可见终端；需要立即获取输出的短命令继续使用 bash。这些终端中的命令在会话沙箱内运行，无法请求更多访问权限；当某条命令被拒绝权限时，改用 bash 运行它。绝不要输入密码或一次性验证码；请用户在终端中自行输入。"
+  },
+  {
+    "id": "tool-subagent-0.3",
+    "kind": "section",
+    "name": "tool:subagent",
+    "match": "regex",
+    "en": "^Start independent delegations with (.+?) together in one assistant message and continue useful work while they run\\. The concurrency limit of all the subagents is (\\d+)\\. When only waiting for their results remains, end your turn instead of sleeping or polling; the next result starts a new turn\\. Collect the subagent results required to complete the task before giving the user a final answer\\.\\n\\nBash, formatters, code generators, and scripts can overwrite concurrent edits without conflict detection; coordinate their changes explicitly\\. The agent integrating the work must review the final diff and run relevant tests\\.$",
+    "zh": "将相互独立的委派任务放在同一条助手消息中一起启动（$1），并在它们运行期间继续推进有价值的工作。所有子代理的并发上限为 $2。当只剩下等待它们的结果时，结束本轮，不要休眠或轮询；下一个结果会开启新的一轮。在给出最终答复之前，收集完成任务所需的全部子代理结果。\\n\\nBash、格式化工具、代码生成器和脚本可能在没有冲突检测的情况下覆盖并发编辑；请显式协调它们的改动。整合工作的代理必须审查最终 diff 并运行相关测试。"
+  },
+  {
+    "id": "subagent-delegation-0.3",
+    "kind": "context",
+    "name": "subagent:delegation",
+    "match": "exact",
+    "en": "You are a delegated subagent: your permission scope was fixed when you were started and cannot be widened from inside this session — operations that require approval are rejected automatically. When the task needs access beyond that scope, do not retry the denied operation; state the limitation in your reply so the delegating agent can handle it. Messages from other agents begin with \"Agent <name> sent a message:\". Other user messages come from the human user, who reads this conversation directly. You can still message other agents to coordinate, but answer the human user in your reply.",
+    "zh": "你是一个被委派的子代理：你的权限范围在启动时已固定，无法从此会话内部扩大——需要审批的操作会被自动拒绝。当任务需要超出该范围的访问权限时，不要重试被拒绝的操作；请在回复中说明该限制，以便委派代理处理。来自其他代理的消息以 \"Agent <name> sent a message:\" 开头。其他用户消息来自人类用户，他/她会直接阅读本会话。你仍然可以给其他代理发消息以进行协调，但请在回复中回答人类用户。"
+  },
+  {
+    "id": "plan-status-active-0.3",
+    "kind": "section",
+    "name": "plan:status",
+    "match": "exact",
+    "en": "Plan mode is active. Follow the plan-mode instructions.",
+    "zh": "计划模式已启用。请遵循计划模式说明。"
+  },
+  {
+    "id": "plan-status-inactive-0.3",
+    "kind": "section",
+    "name": "plan:status",
+    "match": "exact",
+    "en": "Plan mode is inactive. The plan-mode instructions no longer apply.",
+    "zh": "计划模式未启用，计划模式说明不再适用。"
+  },
+  {
+    "id": "timeline-planning-lead-0.3",
+    "kind": "section",
+    "name": "timeline:planning",
+    "match": "exact",
+    "en": "## Task planning with Timeline\n\nBefore substantive multi-step work, reuse the goal's tree or start one with timeline_tree. Group work by deliverable and split large steps into checkable child tasks. Use timeline_tasks at meaningful checkpoints to update leaves and revise the tree as scope changes. Preserve completed work.\n\nBefore a final answer on planned work, save progress and call timeline_pull for that goal. Continue eligible work in scope and repeat the check. Recheck blocked dependencies once and record remaining blockers. Resume paused work only at the user's request.\n\nOwn the shared tree. Save tasks before delegating. Include \"Timeline: tree=<id>; tasks=<ids>\", scope, and completion criteria in assignments and reassignments. Relay relevant discussions and pause/continue requests. Save worker progress and blockers, verify results before marking tasks done, and save shared replies yourself. Save progress and yield when waiting for workers.\n\nInterval reports run independently when enabled. Keep replies focused on the user's work.",
+    "zh": "## 使用 Timeline 进行任务规划\n\n在进行实质性的多步骤工作之前，复用该目标的树，或使用 timeline_tree 新建一棵。按交付物对工作分组，并将较大的步骤拆分成可检查的子任务。在重要的检查点使用 timeline_tasks 更新叶子节点，并在工作范围变化时修订任务树。保留已完成的工作。\n\n在对已规划的工作给出最终答复之前，保存进度，并为该目标调用 timeline_pull。继续处理范围内符合条件的工作，并重复检查。重新检查一次被阻塞的依赖项，并记录仍存在的阻塞项。仅在用户要求时恢复已暂停的工作。\n\n共同维护好这棵共享的树。在委派前保存任务。在任务分配和重新分配中写明 \"Timeline: tree=<id>; tasks=<ids>\"、工作范围以及完成标准。转达相关讨论以及暂停/继续请求。保存工作代理的进度和阻塞项，在将任务标记为完成之前验证结果，并自行保存共享回复。等待工作代理时，保存进度并让出执行权。\n\n启用后，间隔报告会独立运行。回复请始终聚焦于用户的工作。"
+  },
+  {
+    "id": "timeline-planning-worker-0.3",
+    "kind": "section",
+    "name": "timeline:planning",
+    "match": "exact",
+    "en": "## Shared task planning\nThe manager owns the shared Timeline tree. At milestones, blockers, and completion, report the assigned tree/task IDs, verified results, and remaining work to your parent through normal agent messages. Ask for missing IDs at the first checkpoint. Follow the latest assignment and pause/continue requests at safe checkpoints. Send discussion findings to your parent for a saved reply. Pass the same references if you delegate further.",
+    "zh": "## 共享任务规划\n管理者负责共享的 Timeline 树。在里程碑、遇到阻塞和完成任务时，通过正常的代理消息向父代理报告被分配的树/任务 ID、已验证的结果以及剩余工作。在第一个检查点询问缺失的 ID。在安全检查点遵循最新的任务分配和暂停/继续请求。把讨论中的发现发送给父代理，由父代理保存回复。如果你继续向下委派，请传递相同的引用。"
+  },
+  {
+    "id": "timeline-maintenance-0.3",
+    "kind": "context",
+    "name": "timeline:maintenance",
+    "match": "exact",
+    "en": "Task progress checkpoint: Save changes to the current goal’s tree, or start one if this multi-step goal has none. Use timeline_pull when choosing the next task.",
+    "zh": "任务进度检查点：保存对当前目标的任务树所做的更改；如果这个多步骤目标还没有任务树，请新建一棵。选择下一个任务时使用 timeline_pull。"
   }
 ]
